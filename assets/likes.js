@@ -1,10 +1,11 @@
 /* Dummy black-heart likes for Daily Journal and Not the Newspaper posts.
-   Each post shows a made-up favorites count derived from its slug.
-   A like only changes the number in this browser (localStorage). Nothing is sent anywhere. */
+   Each post shows a stupidly exaggerated favorites count derived from its slug
+   (1.2 million to 9.8 billion, with commas). A like only adds +1 in this
+   browser (localStorage). Nothing is sent anywhere. */
 (function () {
   var STORAGE_KEY = 'bce-post-likes';
-  var MIN_COUNT = 12;
-  var MAX_COUNT = 480;
+  var MIN_COUNT = 1200000;
+  var MAX_COUNT = 9800000000;
   var HEART = '<svg class="bce-like-heart" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 
   function postId() {
@@ -29,8 +30,14 @@
   }
 
   function baseFavorites(id) {
-    var span = MAX_COUNT - MIN_COUNT + 1;
-    return MIN_COUNT + (hash32(slugOf(id)) % span);
+    var slug = slugOf(id);
+    var span = BigInt(MAX_COUNT - MIN_COUNT + 1);
+    var mixed = (BigInt(hash32(slug)) << 32n) | BigInt(hash32(slug + '\u0001'));
+    return MIN_COUNT + Number(mixed % span);
+  }
+
+  function formatCount(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
 
   function loadMap() {
@@ -62,7 +69,7 @@
   function setState(btn, countEl, liked, base) {
     btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
     btn.setAttribute('aria-label', liked ? 'Unlike this post' : 'Like this post');
-    countEl.textContent = String(liked ? base + 1 : base);
+    countEl.textContent = formatCount(liked ? base + 1 : base);
   }
 
   function burst(btn) {
