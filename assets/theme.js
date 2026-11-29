@@ -46,7 +46,7 @@
     var base = '/assets/';
     if (script && script.src) base = script.src.replace(/[^/?]+(?:\?.*)?$/, '');
     var s = document.createElement('script');
-    s.src = base + 'likes.js?v=ASSETVER';
+    s.src = base + 'likes.js?v=96a5ae56d4c674be9af6faa25f2c4025bdae1c0b';
     s.async = false;
     (document.head || document.documentElement).appendChild(s);
   } catch (e) {}

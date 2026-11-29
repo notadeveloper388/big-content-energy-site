@@ -4,7 +4,7 @@
    A like only adds +1 in this browser (localStorage). Nothing is sent anywhere. */
 (function () {
   var STORAGE_KEY = 'bce-post-likes';
-  var ASSET_VERSION = 'ASSETVER';
+  var ASSET_VERSION = '96a5ae56d4c674be9af6faa25f2c4025bdae1c0b';
   var MIN_COUNT = 1200000;
   var MAX_COUNT = 9800000000;
   var OVERRIDE_COUNTS = { '2026-09-10-trust.html': 13 };
