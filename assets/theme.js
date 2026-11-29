@@ -36,16 +36,18 @@
 })();
 
 (function () {
-  var path = (location.pathname || '').replace(/\\/g, '/');
-  var isJournal = /\/pieces\/journal\/(?!index(?:\.html)?$)[^/]+\.html$/i.test(path);
-  var isPaper = /\/pieces\/bce\/[^/]+\.html$/i.test(path);
-  if (!isJournal && !isPaper) return;
-  var script = document.currentScript;
-  var base = '/assets/';
-  if (script && script.src) base = script.src.replace(/[^/]+$/, '');
-  var s = document.createElement('script');
-  s.src = base + 'likes.js';
-  s.defer = true;
-  if (document.head) document.head.appendChild(s);
-  else document.addEventListener('DOMContentLoaded', function () { document.head.appendChild(s); });
+  try {
+    if (document.querySelector('script[src*="likes.js"]')) return;
+    var path = (location.pathname || '').replace(/\\/g, '/');
+    var isJournal = /\/pieces\/journal\/(?!index(?:\.html)?$)[^/]+(?:\.html)?$/i.test(path);
+    var isPaper = /\/pieces\/bce\/[^/]+(?:\.html)?$/i.test(path);
+    if (!isJournal && !isPaper) return;
+    var script = document.currentScript;
+    var base = '/assets/';
+    if (script && script.src) base = script.src.replace(/[^/?]+(?:\?.*)?$/, '');
+    var s = document.createElement('script');
+    s.src = base + 'likes.js?v=ASSETVER';
+    s.async = false;
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
 })();

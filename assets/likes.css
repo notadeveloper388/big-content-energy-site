@@ -6,6 +6,7 @@
   gap: 0.5rem 0.65rem;
   margin: 0 0 1.5rem;
   max-width: 100%;
+  min-height: 44px;
   font-family: inherit;
 }
 
@@ -27,6 +28,9 @@
   color: var(--text-strong);
   cursor: pointer;
   font: inherit;
+  flex: 0 0 auto;
+  -webkit-appearance: none;
+  appearance: none;
   -webkit-tap-highlight-color: transparent;
 }
 
