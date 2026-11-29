@@ -1,0 +1,141 @@
+/* Black-heart likes on journal and Not the Newspaper posts. */
+.bce-like {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.5rem;
+  font-family: inherit;
+}
+
+.bce-like-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-strong);
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bce-like-btn:hover,
+.bce-like-btn:focus-visible {
+  border-color: var(--accent);
+  color: var(--text-strong);
+}
+
+.bce-like-btn:focus {
+  outline: none;
+}
+
+.bce-like-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.bce-like-heart {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
+  overflow: visible;
+  transform-origin: center;
+}
+
+.bce-like-heart path {
+  fill: none;
+  stroke: var(--text-strong);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: fill 0.16s ease, stroke 0.16s ease, filter 0.16s ease;
+}
+
+.bce-like-btn[aria-pressed="true"] .bce-like-heart path {
+  fill: #000;
+  stroke: #000;
+}
+
+/* On charcoal, a cream chip keeps the black fill visible. */
+[data-theme="dark"] .bce-like-btn[aria-pressed="true"] {
+  background: var(--text-strong);
+  border-color: var(--text-strong);
+}
+
+[data-theme="light"] .bce-like-btn[aria-pressed="true"] .bce-like-heart path {
+  stroke: #000;
+}
+
+.bce-like-btn.is-popping .bce-like-heart {
+  animation: bce-like-pop 0.42s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.bce-like-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bce-like-burst i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 1px;
+  background: #000;
+  box-shadow: 0 0 0 1px var(--text-strong);
+  opacity: 0;
+}
+
+.bce-like-btn.is-popping .bce-like-burst i {
+  animation: bce-like-burst 0.5s ease-out forwards;
+}
+
+.bce-like-btn.is-popping .bce-like-burst i:nth-child(1) { --dx: 0; --dy: -18px; animation-delay: 0ms; }
+.bce-like-btn.is-popping .bce-like-burst i:nth-child(2) { --dx: 13px; --dy: -13px; animation-delay: 20ms; }
+.bce-like-btn.is-popping .bce-like-burst i:nth-child(3) { --dx: 18px; --dy: 0; animation-delay: 40ms; }
+.bce-like-btn.is-popping .bce-like-burst i:nth-child(4) { --dx: 13px; --dy: 13px; animation-delay: 15ms; }
+.bce-like-btn.is-popping .bce-like-burst i:nth-child(5) { --dx: 0; --dy: 18px; animation-delay: 30ms; }
+.bce-like-btn.is-popping .bce-like-burst i:nth-child(6) { --dx: -13px; --dy: 13px; animation-delay: 10ms; }
+.bce-like-btn.is-popping .bce-like-burst i:nth-child(7) { --dx: -18px; --dy: 0; animation-delay: 25ms; }
+.bce-like-btn.is-popping .bce-like-burst i:nth-child(8) { --dx: -13px; --dy: -13px; animation-delay: 5ms; }
+
+.bce-like-count {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  min-width: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+@keyframes bce-like-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.28); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bce-like-burst {
+  0% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bce-like-btn.is-popping .bce-like-heart,
+  .bce-like-btn.is-popping .bce-like-burst i {
+    animation: none;
+  }
+  .bce-like-heart path {
+    transition: none;
+  }
+}
