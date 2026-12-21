@@ -1,7 +1,7 @@
 /* BCE privacy-first analytics loader (no cookies, no third parties).
    The collector URL below is updated automatically when the tunnel restarts. */
 (function(){
-  var COLLECTOR="https://leave-cultures-trunk-teaches.trycloudflare.com";
+  var COLLECTOR="https://looks-ion-can-tea.trycloudflare.com";
   var s=document.createElement('script');
   s.src=COLLECTOR+'/tracker.js'; s.defer=true;
   s.setAttribute('data-collector',COLLECTOR);
